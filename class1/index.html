@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Fetcher App-Asynchronos Programming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Fetch User Information</h1>
+
+        <input id="userId" placeholder="Enter User ID">
+
+        <button onclick="fetchUser()">Fetch User</button>
+
+        <div id="result">Enter an ID and Click Fetch</div>
+    </div>
+
+    <!-- Java Script -->
+    <script>
+
+        async function fetchUser() {
+            const id = document.getElementById("userId").value.trim()
+            const resultBox = document.getElementById("result")
+            try {
+                const res = await fetch(`https://my-json-server.typicode.com/typicode/demo`)
+                if (!res.ok) {
+                    throw new Error("User not Found");
+
+                }
+                const data = await res.json()
+                // Render User Info
+                resultBox.innerHTML = `
+        <h3>${data.name}</h3>
+        <p>${data.email}</p>
+        <p>${data.phone}</p>`;
+            } catch (error) {
+                console.error(error)
+            }
+        }
+
+
+
+    
+    </script>
+
+</body>
+
+</html>
+                        

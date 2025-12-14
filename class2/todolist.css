@@ -1,0 +1,53 @@
+body{
+    margin: 0%;
+    padding: 0%;
+background-image: linear-gradient(to left, #18171C, #82898F, #9DA1AA,  #4E5452);
+}
+
+#title{
+    text-align: center;
+    text-decoration: underline;
+    font-weight: 210;
+    font-style:italic;
+    cursor:default;
+    color:#26252D ;
+}
+
+#addBtn{
+text-align: center;
+font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+font-style: italic;
+background-color:  #474A51;
+height: 60px;
+}
+
+#taskInput{
+text-align: center;
+background-color: #7D7F7D;
+font-size: x-large;
+height: 50px;
+border-color:#1C1C1C;
+}
+
+#inputbox-btn{
+text-align: center;
+}
+
+#taskList{
+    text-align: center;
+    text-decoration: overline;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+font-size: larger;
+cursor:default;
+}
+
+#btn:hover {
+    background-color: #B5B8B1;
+    zoom: 110%;
+}
+
+
+#inputbox:hover {
+    background-color: #B5B8B1;
+    zoom: 105%;
+}

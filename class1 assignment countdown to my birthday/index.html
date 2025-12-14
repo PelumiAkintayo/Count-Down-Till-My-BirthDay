@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday App</title>
+
+<style>
+:root { --glass: rgba(255,255,255,0.18); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  font-family: system-ui, sans-serif;
+  color: white;
+}
+
+.app {
+  max-width: 420px;
+  margin: auto;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+header {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: bold;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.num {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="app" onclick="unlockAudio()">
+
+<header id="title">🎂 Birthday Countdown</header>
+
+<div class="section-title">⏳ Time Until Next Birthday</div>
+<div class="grid">
+  <div class="card"><div class="num" id="cYears"></div><div class="label">YEARS</div></div>
+  <div class="card"><div class="num" id="cMonths"></div><div class="label">MONTHS</div></div>
+  <div class="card"><div class="num" id="cWeeks"></div><div class="label">WEEKS</div></div>
+  <div class="card"><div class="num" id="cDays"></div><div class="label">DAYS</div></div>
+  <div class="card"><div class="num" id="cHours"></div><div class="label">HOURS</div></div>
+  <div class="card"><div class="num" id="cMinutes"></div><div class="label">MINUTES</div></div>
+  <div class="card"><div class="num" id="cSeconds"></div><div class="label">SECONDS</div></div>
+</div>
+
+<div class="section-title">🎈 Your Exact Age</div>
+<div class="grid">
+  <div class="card"><div class="num" id="aYears"></div><div class="label">YEARS</div></div>
+  <div class="card"><div class="num" id="aMonths"></div><div class="label">MONTHS</div></div>
+  <div class="card"><div class="num" id="aDays"></div><div class="label">DAYS</div></div>
+  <div class="card"><div class="num" id="aHours"></div><div class="label">HOURS</div></div>
+  <div class="card"><div class="num" id="aMinutes"></div><div class="label">MINUTES</div></div>
+  <div class="card"><div class="num" id="aSeconds"></div><div class="label">SECONDS</div></div>
+</div>
+
+<footer>📅 Born March 16, 2016 • Tap once to enable sound</footer>
+
+</div>
+
+<audio id="sound">
+  <source src="Happy-birthday-doorbell-chime-sound-effect.mp3">
+</audio>
+
+
+
+
+<script>
+/* ---------- AUDIO UNLOCK ---------- */
+let audioUnlocked = false;
+const sound = document.getElementById("sound");
+function unlockAudio() {
+  if (!audioUnlocked) {
+    sound.play().then(() => {
+      sound.pause();
+      sound.currentTime = 0;
+      audioUnlocked = true;
+    });
+  }
+}
+
+/* ---------- DATE HELPERS ---------- */
+const birthDate = new Date(2016, 3, 16);
+
+function nextBirthday() {
+  const now = new Date();
+  let b = new Date(now.getFullYear(), 3, 16);
+  if (b <= now) b.setFullYear(b.getFullYear() + 1);
+  return b;
+}
+
+/* ---------- MAIN UPDATE ---------- */
+let celebrated = false;
+
+function update() {
+  const now = new Date();
+
+  /* COUNTDOWN */
+  const bday = nextBirthday();
+  let diff = bday - now;
+
+  if (diff <= 0 && !celebrated) {
+    celebrated = true;
+    document.getElementById("title").textContent = "🎉 HAPPY BIRTHDAY 🎉";
+    if (audioUnlocked) sound.play();
+    startFireworks();
+  }
+
+  const cSec = Math.floor(diff / 1000) % 60;
+  const cMin = Math.floor(diff / 60000) % 60;
+  const cHr  = Math.floor(diff / 3600000) % 24;
+  const cDaysTotal = Math.floor(diff / 86400000);
+
+  document.getElementById("cWeeks").textContent = Math.floor(cDaysTotal / 7);
+  document.getElementById("cDays").textContent = cDaysTotal % 7;
+  document.getElementById("cHours").textContent = cHr;
+  document.getElementById("cMinutes").textContent = cMin;
+  document.getElementById("cSeconds").textContent = cSec;
+
+  let cY = bday.getFullYear() - now.getFullYear();
+  let cM = bday.getMonth() - now.getMonth();
+  if (cM < 0) { cY--; cM += 12; }
+
+  document.getElementById("cYears").textContent = cY;
+  document.getElementById("cMonths").textContent = cM;
+
+  /* AGE COUNTER */
+  let years = now.getFullYear() - birthDate.getFullYear();
+  let months = now.getMonth() - birthDate.getMonth();
+  let days = now.getDate() - birthDate.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const ageMs = now - birthDate;
+  const aSec = Math.floor(ageMs / 1000) % 60;
+  const aMin = Math.floor(ageMs / 60000) % 60;
+  const aHr  = Math.floor(ageMs / 3600000) % 24;
+
+  document.getElementById("aYears").textContent = years;
+  document.getElementById("aMonths").textContent = months;
+  document.getElementById("aDays").textContent = days;
+  document.getElementById("aHours").textContent = aHr;
+  document.getElementById("aMinutes").textContent = aMin;
+  document.getElementById("aSeconds").textContent = aSec;
+}
+
+setInterval(update, 1000);
+update();
+
+/* ---------- FIREWORKS ---------- */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+function startFireworks() {
+  setInterval(() => {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 35; i++) {
+      particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 6,
+        vy: (Math.random() - 0.5) * 6,
+        life: 60
+      });
+    }
+  }, 500);
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i) => {
+    ctx.fillStyle = `hsl(${Math.random()*360},100%,60%)`;
+    ctx.fillRect(p.x,p.y,3,3);
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+    if (p.life <= 0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

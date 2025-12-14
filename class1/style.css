@@ -1,0 +1,23 @@
+body{
+    margin: 0%;
+    padding: 0%;
+    background-color: rgb(143, 150, 156);
+}
+.container{
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    text-align: center;
+    background-color: rgb(55, 56, 57);
+    padding-top: 10%;
+    padding-bottom: 10%;
+    border-radius: 9%;
+    margin-top: 10%;
+    margin-left: 10%;
+    margin-right: 10%;
+    align-items: center;
+}
+
+
+#result{
+    padding-top: 1%;
+}
