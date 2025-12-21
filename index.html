@@ -108,7 +108,7 @@ canvas {
   <div class="card"><div class="num" id="aSeconds"></div><div class="label">SECONDS</div></div>
 </div>
 
-<footer>📅 Born March 16, 2016 • Tap once to enable sound</footer>
+<footer>📅 Born April 25, 2013 • Tap once to enable sound</footer>
 
 </div>
 
@@ -134,11 +134,11 @@ function unlockAudio() {
 }
 
 /* ---------- DATE HELPERS ---------- */
-const birthDate = new Date(2016, 3, 16);
+const birthDate = new Date(2013, 4, 25);
 
 function nextBirthday() {
   const now = new Date();
-  let b = new Date(now.getFullYear(), 3, 16);
+  let b = new Date(now.getFullYear(), 4, 25);
   if (b <= now) b.setFullYear(b.getFullYear() + 1);
   return b;
 }

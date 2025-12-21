@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car To-Do List</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f2f2;
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow:  0 1px 8px rgb(69, 68, 68);
+      background-color: #ffffff;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    input {
+      padding: 10px;
+      width: 70%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background-color: #e7f3fe;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      color: #333;
+    }
+
+    li:hover {
+      background-color: #d0e7fd;
+    }
+
+    li button {
+      background-color: #f44336;
+      margin-left: 10px;
+    }
+
+    li button:hover {
+      background-color: #da190b;
+    }
+  </style>
+
+  
+</head>
+<body>
+  <h2>Car To-Do List</h2>
+  
+  <input type="text" id="carInput" placeholder="Enter car name">
+  <button onclick="addCar()">Add Car</button>
+
+  <ul id="carList"></ul>
+
+
+  
+  <script>
+    let carList = [];
+
+    function renderList() {
+      const ul = document.getElementById("carList");
+      ul.innerHTML = ""; // Clear the list
+
+      carList.forEach((car, index) => {
+        const li = document.createElement("li");
+        li.textContent = car.name;
+
+        // Remove button
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.onclick = () => removeCar(index);
+
+        li.appendChild(removeBtn);
+        ul.appendChild(li);
+      });
+    }
+
+    function addCar() {
+      const input = document.getElementById("carInput");
+      const name = input.value.trim();
+      if (name === "") return;
+
+      carList.push({ name: name });
+      input.value = "";
+      renderList();
+    }
+
+    function removeCar(index) {
+      carList.splice(index, 1);
+      renderList();
+    }
+  </script>
+</body>
+</html>
